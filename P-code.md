@@ -1,6 +1,6 @@
 The P-code language consists of instructions, control structures and a set of process values or tags that encapsulate the state of the unit operation under control.
 
-While the P-code syntax and control structures are static the instruction set and tag space are not. Different unit operations serve different purposes and as such they require different instruction sets and provide different process values. The unit operation specifics are defined in a Unit Operation Definition which is loaded when an engine session is initiated and cannot be changed afterwards.
+While the P-code syntax and control structures are static the instruction set and tag space are not. Different unit operations serve different purposes and as such they require different instruction sets and provide different process values. The unit operation specifics are defined in a Unit Operation Definition which is loaded when an engine session is initiated, and cannot be changed afterwards.
 
 # Syntax
 In abstract terms a P-code instruction consists of the following:
