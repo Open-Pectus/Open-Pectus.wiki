@@ -7,8 +7,6 @@ In abstract terms a P-code instruction consists of the following:
 
 P-code has an open instruction set meaning that different unit operations may implement specific instructions that match the purpose that they serve. Open Pectus defines a number of built in instructions which do not interact with I/O on the unit operation and these are common across all unit operations. The Unit Specific Instructions are defined in the Unit Operation Definition (UOD).
 
-Consequently, methods are also specific to the Unit Operation they are written for because there might be differences in the instruction sets.
-
 # Control structures
 In contrast to the instruction set, the set of control structures is the same for all Unit Operations and cannot be altered.
 
