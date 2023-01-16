@@ -84,33 +84,8 @@ graph LR
 P-code adopts the concept of machine codes in text format which can be modified, even when running, as well as the idea of synthesizing these machine codes with a tool chain.
 
 ### P-code
-The P-code language is a collection of instructions, some of which are specific to individual Unit Operations, and a few structures which help keep track of timelines. Instructions are executed in the order of appearance.
+The P-code language is a collection of instructions, some of which are specific to individual Unit Operations, and a few control structures which help keep track of timelines. Instructions are executed in the order of appearance.
 
 In P-code, instructions are executed on a timeline. This is relevant for instructions that should run after a defined period of time, for instance.
 
-An individual instruction consists of the following:
- * Timeline threshold (optional)
- * Instruction name
- * Instruction argument(s) (optional for some instructions)
- * Comment (optional)
-
-The following control structures are defined:
- * Block
-
-    Starts a new timeline. Instructions inside the block are interpreted and executed until `End block` is called.
- * Macro
-
-    Defines a named collection of instructions that can be called with a single command.
- * Watch
-
-    A Watch is a Block which is executed once when a condition is satisfied.
- * Alarm
-
-    An Alarm is a Block which is executed whenever a condition is satisfied.
-
-An example of an instruction could be the following:
-<div class="highlight highlight-source-python notranslate position-relative overflow-auto">
-<pre>
-<span style="color:blue;">PU01</span>: 30 % # Command pump to run at 30% speed.
-</pre>
-</div>
+For examples and further details, please see [[P-code]].
