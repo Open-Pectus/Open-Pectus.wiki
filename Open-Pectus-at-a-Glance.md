@@ -6,7 +6,7 @@ The user is free to write P-code by hand but the intention is also that P-code c
 
 On a high level, Open Pectus consists of three separate parts: 
 
- - The Pectus Engine which executes commands and methods and interacts with the Unit Operation I/O for a single Unit Operation. The engine makes an API available for the Web Interface. 
+ - The Pectus Engine which executes commands and methods and interacts with the Unit Operation I/O for a single Unit Operation. The engine makes an API available for the Web server. 
 
  - Web server which can interact with the Pectus Engines. 
 
