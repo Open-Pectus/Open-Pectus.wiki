@@ -37,7 +37,7 @@ graph LR
 The (end) user is someone who executes processes on the Unit Operation. The user accesses Open Pectus through a web browser such as Microsoft Edge.
 
 ## 1.2 Web Frontend
-The web interface gives an overview of all of the available engines and their status. The user can enter into a specific engine, running or not, create and edit methods, issue commands (machine instructions) directly, start and stop etc. A live plot shows data from the current method execution in context and a panel of tags shows current process values.
+The web interface gives an overview of all of the available engines and their status. The user can enter into a specific engine, running or not, create and edit methods, issue machine instructions directly, start and stop execution of a method etc. A live plot shows data from the current method execution in context and a panel of tags shows current process values.
 
 Visually, the frontend is inspired by [Infors Eve](https://www.infors-ht.com/en/blog/the-different-levels-of-bioprocess-software-how-they-address-specific-user-requirements-and-finding-the-right-one-for-you/).
 
