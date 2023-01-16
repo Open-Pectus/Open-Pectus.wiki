@@ -95,9 +95,7 @@ Consider a process in which two different substances are pumped into a vessel th
 
 <div align="center">Figure 3. Pump and Instrumentation Diagram.</div>
 
-
-
-To dose 1 L of each substance the P-code method might read as follows:
+The P-code method might read as follows:
 ```P-code
 Base: L # Configure timeline to be in unit volume
 
