@@ -2,8 +2,7 @@
 Open Pectus (OP) is a process control system for Unit Operations such as filtration, chromatography, precipitation, solubilization and refolding etc. Open Pectus implements a machine language called P-code which is used to write methods and control components on the Unit Operation.
 
 OP distinguishes itself as a process control system by giving the user access to and control of the machine code that is executed.
-To achieve this Open Pectus implements a machine language called P-code.
-The user is free to write P-code by hand but the intention is also that P-code can be generated with high-level wizards.
+The user is free to write P-code by hand but the intention is also that P-code can be generated with high-level wizards. P-codes are executed "live" and even a running method can be changed and extended.
 
 On a high level, Open Pectus consists of three separate parts: 
 
