@@ -88,4 +88,54 @@ The P-code language is a collection of instructions, some of which are specific 
 
 In P-code, instructions are executed on a timeline. This is relevant for instructions that should run after a defined period of time, for instance.
 
-For examples and further details, please see [[P-code]].
+#### Example
+Consider a process in which two different substances are pumped into a vessel through a mass flow meter which can register the volume. Upon addition of the second substance, heat is generated and it is desired to stop addition when a certain temperature is reached or when a certain maximum volume has been dosed. See Figure 3 for a Piping and Instrumentation Diagram of such a machine.
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/54531016/212709405-ddc94325-42c3-4ad2-bdb3-99d2a6a33542.jpg">
+</p>
+
+<div align="center">Figure 3. Pump and Instrumentation Diagram.</div>
+
+
+
+To dose 1 L of each substance the P-code method might read as follows:
+```P-code
+Base: L # Configure timeline to be in unit volume
+
+Block: Add substance 1
+    Inlet: VA01 # Open shut-off valve for substance 1
+    PU01: 10 % # Run at reduced speed for accurate dosage
+    1.0 End block
+
+Block: Add substance 2
+    Inlet: VA02 # Open shut off-valve for substance 2
+    Watch: TT01 > 50 degC
+        Mark: Addition stopped.
+        End block
+    1.5 End block
+
+PU01: 0 %
+
+Stop
+```
+`Base: L` is an instruction to configure the timeline to be in unit volume. It is inferred that this volume refers to the accumulated dosage measured by the flowmeter, as this is not explicitly stated in the P-code.
+
+`Block: Add substance 1` invokes the Block structure which starts a new timeline. Instructions nested inside refer back to this timeline.
+However, neither `Inlet: VA01` nor `PU01: 10 %` make use of this timeline - the absence of a threshold means that these commands run immediately when the block is entered. The `1.0` in the following statement, `1.0 End block` means that this instruction is not executed until the accumulated volume has reached the 1.0 L mark. Until this time, the machine state does not change.
+
+Once 1.0 L of substance 1 has been added the block ends due to the `End block` instruction and the execution picks up from the following line which is blank and thus is skipped.
+
+Then, `Block: Add substance 2` is invoked followed immediately by `Inlet: VA02`. In this block, contrary to the previous one, the pump is not actuated. This is because it is still running at 10 % speed. Afterwards a Watch structure is invoked. The commands nested inside will execute once the criterion has been satisfied, in this case, when the temperature TT01 reads greater than 50 degrees centigrade. Until that is the case however, the instructions are skipped. The next valid instruction is `1.5 End block` which ensures that no more than 1.5 L of substance 2 is dosed no matter how hot the mixture gets. If the `Watch` condition has not been met once `End block` is invoked then it will stop monitoring for that condition.
+
+The next lines are blank, then the pump is stopped by `PU01: 0 %` followed by the `Stop` instruction which terminates the sequence and brings the machine to the safe state: PU01 at 0 % and both valves VA01 and VA02 closed.
+
+Figure 4 shows a diagram of how the temperature profile and totalizer might look if this Method were executed.
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/54531016/212718140-2bc15cb1-34e9-4509-b68f-7a1a2e9ed158.PNG">
+</p>
+
+<div align="center">Figure 4. Diagram of execution of example Method.</div>
+
+
+For more examples and further details, please see [[P-code]].
