@@ -18,8 +18,8 @@ The architecture is sketched in Figure 1.
 graph LR
     A[Web frontend] 
     X[End user 1] -->|WebSockets| A
-    Y[End user2] -->|WebSockets| A
-    Z[End useri] -->|WebSockets| A
+    Y[End user 2] -->|WebSockets| A
+    Z[End user i] -->|WebSockets| A
     A<-->|Web Frontend API| B
     subgraph vm[Virtual machine]
         B[Web server]
