@@ -1,3 +1,4 @@
+# Instructions and Control Structures
 A P-code instruction consists of the following:
  * Timeline threshold (optional)
  * Instruction name
@@ -17,3 +18,5 @@ The following control structures are defined:
  * Alarm
 
     An Alarm is a Block which is executed whenever a condition is satisfied.
+
+# State and Tags
