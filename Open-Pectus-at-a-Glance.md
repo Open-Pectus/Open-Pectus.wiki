@@ -20,15 +20,15 @@ graph LR
     X[End user 1] -->|WebSockets| A
     Y[End user 2] -->|WebSockets| A
     Z[End user i] -->|WebSockets| A
-    subgraph vm[Virtual machine]
+    subgraph vm[<b>Virtual machine</b><br />Aggregates multiple Engines]
     A<-->|Web Frontend API| B
         B[Web server]
     end
-    subgraph uo3[Computer on CORP at site B]
+    subgraph uo3[<b>Computer on CORP at site B</b>]
         B <--> |WebSockets Engine API| E[Engine i]
         E <--> |OPC-UA| H[Unit Operation i]
     end
-    subgraph uo1[Computer on CORP at site A]
+    subgraph uo1[<b>Computer on CORP at site A</b>]
         B <-->|WebSockets Engine API| C[Engine 1]
         C <--> |OPC-UA| F[Unit Operation 1]
         B <-->|WebSockets Engine API| D[Engine 2]
