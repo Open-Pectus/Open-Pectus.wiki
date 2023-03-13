@@ -24,11 +24,11 @@ graph LR
     A<-->|Web Frontend API| B
         B[Web server]
     end
-    subgraph uo3[<b>Computer on CORP at site B</b>]
+    subgraph uo3[<b>Computer at site B</b>]
         B <--> |WebSockets Engine API| E[Engine i]
         E <--> |OPC-UA| H[Unit Operation i]
     end
-    subgraph uo1[<b>Computer on CORP at site A</b>]
+    subgraph uo1[<b>Computer at site A</b>]
         B <-->|WebSockets Engine API| C[Engine 1]
         C <--> |OPC-UA| F[Unit Operation 1]
         B <-->|WebSockets Engine API| D[Engine 2]
