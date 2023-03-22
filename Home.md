@@ -1,1 +1,1 @@
-Welcome to the Open-Pectus wiki!
+Docs can be found here: https://open-pectus.readthedocs.io/
